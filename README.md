@@ -1,4 +1,4 @@
-# Carbon Universal Recovery V2 - Windows x64 v2.0.4
+# Carbon Universal Recovery V2 - Windows x64 v2.0.5
 
 Extract the whole ZIP to C:\CarbonUniversal (or change the example command to your actual folder).
 Open carbon-recovery.exe for the native desktop GUI. Windows requests Administrator access for raw disk reads.
@@ -23,6 +23,8 @@ Confirm get_security_posture reports enforcing=true before claiming scope enforc
 Do not disable a configured policy to get around a refusal.
 
 ## This patch
+- File browser presentation: blue filled folders with distinct open/closed states, neutral document icons, and high-contrast checkboxes in both themes, including checked/partial/disabled states. Theme changes preserve selections and folder expansion.
+- The MCP executable, scanner, recovery engine, quotas and policy are unchanged from v2.0.4.
 - NTFS Smart Scan searches the first 8 GiB of the selected partition as well as the current MFT, restoring historical-record discovery skipped by v2.0.1. Owner observed 110,187 files on the original disk; file-size totals do not prove every file can be recovered.
 - Batch table updates remove repeated column resizing. The unchanged 110,187-file catalog benchmark went from about 5 seconds to 0.22-0.23 seconds per page. Saved scan results reopen without reading the source disk again.
 - GUI and MCP share size-accounting-v1: total logical bytes = user + system + installer temporary bytes. Classification uses documented root-folder rules; all files remain selectable. These are metadata estimates and may include historical records, sparse or shared extents. Desktop binary units are KiB/MiB/GiB/TiB.
@@ -31,10 +33,3 @@ Do not disable a configured policy to get around a refusal.
 Unsigned Windows binary: only proceed with SmartScreen if you trust the publisher and the SHA256 matches.
 Website: https://incott.dev/carbon/
 
-## Download v2.0.4
-
-[Download Windows x64 ZIP](https://github.com/joe-incotection/carbon-recovery/releases/download/v2.0.4/Carbon-Universal-Windows-x64-v2.0.4.zip)
-
-SHA256: `9a2a561f77e9262cc3cf4de452d4b5f53c371881723aa6e5308270c0a9d2a653`
-
-This repository distributes built Windows executables and documentation. Maintained product source is not included.
