@@ -1,4 +1,4 @@
-# Carbon Universal Recovery V2 - Windows x64 v2.0.5
+# Carbon Universal Recovery V2 — Windows x64 & macOS Apple Silicon (M1–M4) v2.0.5
 
 Extract the whole ZIP to C:\CarbonUniversal (or change the example command to your actual folder).
 Open carbon-recovery.exe for the native desktop GUI. Windows requests Administrator access for raw disk reads.
