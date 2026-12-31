@@ -33,3 +33,10 @@ Do not disable a configured policy to get around a refusal.
 Unsigned Windows binary: only proceed with SmartScreen if you trust the publisher and the SHA256 matches.
 Website: https://incott.dev/carbon/
 
+## macOS Apple Silicon (M1–M4) — v2.0.5
+- Download `Carbon-Universal-macOS-arm64-v2.0.5.zip` (SHA-256: `a975957f0ebc5f10008b5ead43f5c4e1499f5e6ee65d5b263b154abeeb48d9d9`) and `Carbon-Universal-macOS-arm64-v2.0.5.sha256` from the v2.0.5 release.
+- Move extracted folder to `/Applications/CarbonUniversal` (containing `Carbon Recovery.app`, `carbon-mcp`, and `native_policy/libpal_gate.dylib`).
+- First launch (ad-hoc signed): run `xattr -cr "Carbon Recovery.app" ./carbon-mcp` in Terminal inside the extracted folder.
+- For raw disk access (`/dev/rdisk*`), enable **Full Disk Access** in `System Settings → Privacy & Security → Full Disk Access` (or run with `sudo`).
+- Local MCP config points to `/Applications/CarbonUniversal/carbon-mcp` with `["--mcp-stdio"]`.
+- Verified on real Apple Silicon macOS runner across FAT32, ExFAT, APFS `NXSB`, Micro-PAL ARM64 native dylib, bad-sector stepdown, Ed25519 v2 licensing, and extracted app smoke tests.
